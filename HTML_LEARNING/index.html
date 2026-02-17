@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yusuf HTML Academy</title>
+
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+
+body {
+font-family: Arial, sans-serif;
+background:url("https://images.unsplash.com/photo-1518770660439-4636190af475") no-repeat center center/cover;
+color:white;
+}
+
+.overlay{
+background:rgba(0,0,0,0.75);
+min-height:100vh;
+padding-bottom:50px;
+}
+
+/* NAVBAR */
+nav{
+display:flex;
+justify-content:space-between;
+padding:15px 30px;
+background:rgba(0,0,0,0.7);
+position:sticky;
+top:0;
+}
+.logo{font-weight:bold;font-size:20px;}
+nav button{
+padding:8px 15px;
+border:none;
+background:#2563eb;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+
+/* HERO */
+.hero{text-align:center;padding:50px 20px;}
+.hero h1{font-size:40px;margin:0;}
+.hero p{color:#cbd5e1;}
+
+/* LESSONS */
+.container{max-width:900px;margin:auto;padding:20px;}
+.card{
+background:rgba(255,255,255,0.1);
+padding:20px;
+margin:15px 0;
+border-radius:10px;
+cursor:pointer;
+transition:0.3s;
+}
+.card:hover{background:rgba(255,255,255,0.2);}
+
+/* VIEWER */
+.viewer{
+background:rgba(0,0,0,0.85);
+padding:20px;
+border-radius:10px;
+margin-top:20px;
+display:none;
+}
+.viewer h2{margin-top:0;}
+
+/* NAV BUTTONS */
+.nav-buttons{
+margin-top:15px;
+display:flex;
+justify-content:space-between;
+}
+.nav-buttons button{
+padding:8px 15px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+background:#16a34a;
+color:white;
+}
+
+/* PROGRESS BAR */
+.progress-container{
+background:rgba(255,255,255,0.1);
+border-radius:10px;
+margin:20px 0;
+height:15px;
+}
+.progress-bar{
+height:15px;
+background:#2563eb;
+border-radius:10px;
+width:0%;
+transition:0.3s;
+}
+
+/* QUIZ */
+.quiz{
+background:rgba(0,0,0,0.85);
+padding:20px;
+border-radius:10px;
+margin-top:20px;
+display:none;
+}
+.quiz button{
+margin-top:10px;
+background:#16a34a;
+border:none;
+padding:8px 15px;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+
+/* CERTIFICATE */
+.certificate{
+display:none;
+text-align:center;
+padding:20px;
+margin-top:20px;
+background:white;
+color:black;
+border-radius:10px;
+}
+.certificate h2{margin-top:0;}
+.certificate p{margin:5px 0;}
+
+/* COMMENTS */
+#comments{
+margin-top:40px;
+background:white;
+color:black;
+padding:20px;
+border-radius:10px;
+}
+
+/* FOOTER */
+footer{text-align:center;padding:20px;color:#cbd5e1;margin-top:40px;}
+</style>
+</head>
+<body>
+<div class="overlay">
+
+<nav>
+<div class="logo">Yusuf HTML Academy</div>
+</nav>
+
+<section class="hero">
+<h1>Learn HTML for Beginners</h1>
+<p>Interactive lessons, quizzes & certificates</p>
+</section>
+
+<div class="container">
+
+<div class="progress-container">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div id="lessonContainer"></div>
+
+<div class="nav-buttons">
+<button id="prevBtn" onclick="prevLesson()">Previous</button>
+<button id="nextBtn" onclick="nextLesson()">Next</button>
+</div>
+
+<div class="quiz" id="quiz">
+<h2>Quiz: Test Your Knowledge</h2>
+<p>Question 1: What does HTML stand for?</p>
+<button onclick="checkAnswer(this,'correct')">HyperText Markup Language</button>
+<button onclick="checkAnswer(this,'wrong')">Home Tool Markup Language</button>
+<p id="quiz-msg"></p>
+</div>
+
+<div class="certificate" id="certificate">
+<h2>🎉 Congratulations, <span id="studentName"></span>!</h2>
+<p>You completed the HTML lessons and quiz.</p>
+<p>Certificate of Completion: Yusuf HTML Academy</p>
+</div>
+
+<div id="comments">
+<h2>Comments</h2>
+<div id="disqus_thread"></div>
+<script>
+var disqus_config = function () {
+this.page.url = window.location.href;
+this.page.identifier = "html-academy";
+};
+(function() {
+var d = document, s = d.createElement('script');
+s.src = 'https://yusuf-html-academy.disqus.com/embed.js';
+s.setAttribute('data-timestamp', +new Date());
+(d.head || d.body).appendChild(s);
+})();
+</script>
+</div>
+
+</div>
+
+<footer>© 2026 Yusuf HTML Academy</footer>
+</div>
+
+<script>
+// LESSONS DATA
+let lessons = [
+{
+title:"Introduction to HTML",
+content:`<h2>Introduction to HTML</h2>
+<p>HTML stands for HyperText Markup Language.</p>
+<p>It structures the content of websites.</p>
+<pre>&lt;h1&gt;Hello World&lt;/h1&gt;</pre>`
+},
+{
+title:"HTML Structure",
+content:`<h2>HTML Structure</h2>
+<p>Basic page structure:</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;title&gt;Page&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;Content&lt;/body&gt;&lt;/html&gt;</pre>`
+},
+{
+title:"HTML Tags",
+content:`<h2>Important HTML Tags</h2>
+<ul>
+<li>&lt;h1&gt; to &lt;h6&gt; - Headings</li>
+<li>&lt;p&gt; - Paragraph</li>
+<li>&lt;a&gt; - Link</li>
+<li>&lt;img&gt; - Image</li>
+<li>&lt;div&gt; - Section / Container</li>
+<li>&lt;form&gt; - Forms</li>
+</ul>`
+},
+{
+title:"HTML Forms",
+content:`<h2>HTML Forms</h2>
+<p>Forms let users submit data:</p>
+<pre>&lt;form&gt;
+&lt;input type="text" placeholder="Name"&gt;
+&lt;input type="submit"&gt;
+&lt;/form&gt;</pre>`
+},
+{
+title:"HTML Multimedia",
+content:`<h2>HTML Multimedia</h2>
+<p>Add images, audio, and video:</p>
+<pre>&lt;img src="image.jpg"&gt;
+&lt;audio controls&gt;&lt;source src="audio.mp3"&gt;&lt;/audio&gt;
+&lt;video controls width="320"&gt;&lt;source src="video.mp4"&gt;&lt;/video&gt;</pre>
+<button onclick="startQuiz()">Take Quiz & Get Certificate</button>`
+}
+];
+
+let currentLesson = 0;
+const lessonContainer = document.getElementById("lessonContainer");
+const progressBar = document.getElementById("progressBar");
+
+function showLesson(index){
+lessonContainer.innerHTML = lessons[index].content;
+lessonContainer.style.display="block";
+progressBar.style.width = ((index+1)/lessons.length)*100 + "%";
+document.getElementById("quiz").style.display="none";
+document.getElementById("certificate").style.display="none";
+}
+
+function nextLesson(){
+if(currentLesson<lessons.length-1) currentLesson++;
+showLesson(currentLesson);
+window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function prevLesson(){
+if(currentLesson>0) currentLesson--;
+showLesson(currentLesson);
+window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// INIT FIRST LESSON
+showLesson(currentLesson);
+
+// QUIZ & CERTIFICATE
+function startQuiz(){
+document.getElementById("quiz").style.display="block";
+document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
+}
+
+function checkAnswer(btn,result){
+let name = prompt("Enter your name for the certificate:","Your Name");
+if(result=="correct"){
+document.getElementById("quiz-msg").innerText="✅ Correct! You completed the quiz.";
+document.getElementById("studentName").innerText=name;
+document.getElementById("certificate").style.display="block";
+}else{
+document.getElementById("quiz-msg").innerText="❌ Wrong. Try again.";
+document.getElementById("certificate").style.display="none";
+}
+}
+</script>
+</body>
+</html>
